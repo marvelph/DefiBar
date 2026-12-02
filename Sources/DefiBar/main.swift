@@ -291,10 +291,7 @@ final class DefiBar: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 guard JSONSerialization.isValidJSONObject(info) else { return nil }
                 return try? JSONSerialization.data(withJSONObject: info)
             }
-        guard let data, let updated = try? DefiClient.decode(data) else {
-            refresh()
-            return
-        }
+        guard let data, let updated = try? DefiClient.decode(data) else { return }
 
         revision += 1
         applyState(updated)
